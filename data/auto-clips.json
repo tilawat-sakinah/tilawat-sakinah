@@ -1,5 +1,13 @@
 {
- "clips": [],
+ "clips": [
+  {
+   "id": "uze2jOwORdc",
+   "s": 75,
+   "label": "أَيَحْسَبُ الْإِنسَانُ أَلَّن نَّجْمَعَ عِظَامَهُ",
+   "kind": "auto",
+   "published": "2026-12-31T18:00:18+00:00"
+  }
+ ],
  "seen": [
   "-BwA4YEusng",
   "-GWh1zE_woc",
@@ -15,6 +23,7 @@
   "ihO2SadVmvE",
   "nQAZneyDp94",
   "p0k9PfNGmTE",
+  "uze2jOwORdc",
   "vWivR3QXUGU"
  ]
 }
