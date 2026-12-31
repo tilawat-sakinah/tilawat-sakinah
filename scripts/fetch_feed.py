@@ -148,13 +148,23 @@ def make_thumb(vid):
         return False
 
 
+PLAYLIST_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUvbLZiKET8Tq79ei_IM-aeg"
+
+
 def main(dry_run=False):
-    xml = fetch(FEED)
-    entries = parse_feed(xml)
+    entries = parse_feed(fetch(FEED))
+    try:                                   # مصدر تاني لنفس النافذة، لو الأول وقع
+        seen_ids = {e["id"] for e in entries}
+        for e in parse_feed(fetch(PLAYLIST_FEED)):
+            if e["id"] not in seen_ids:
+                entries.append(e)
+    except Exception as exc:  # noqa: BLE001
+        print(f"playlist feed skipped: {exc}", file=sys.stderr)
     known = curated_ids()
     prev = {"clips": []}
     if os.path.exists(AUTO):
         prev = json.load(io.open(AUTO, encoding="utf-8"))
+    prev_ids = set(prev.get("seen", [])) | {c["id"] for c in prev.get("clips", [])}
 
     rows = []
     for e in entries:
@@ -169,17 +179,26 @@ def main(dry_run=False):
     if dry_run:
         return
 
-    # نحتفظ بالمنشور يدويًا في clips.ts، وبنضيف الجديد بس
-    new_rows = [r for r in rows if r["id"] not in known]
+    # المنشور يدويًا في clips.ts مش بنلمسه. والباقي سجل تراكمي: أي مقطع دخل مرة يفضل،
+    # حتى لو خرج من نافذة الـfeed (١٥ أحدث) بعد كده.
+    new_rows = [r for r in rows if r["id"] not in known and r["id"] not in prev_ids]
     merged = {c["id"]: c for c in prev.get("clips", [])}
     for r in new_rows:
         merged[r["id"]] = r
         make_thumb(r["id"])
-    keep = {r["id"] for r in rows}
-    out = [c for cid, c in merged.items() if cid in keep]
+
+    # كشف الفجوات: لو أقدم مقطع في الـfeed أحدث من أحدث مقطع نعرفه، يبقى ممكن يكون فاتنا حاجة
+    newest_known = max((c.get("published", "") for c in merged.values()), default="")
+    oldest_feed = min((r.get("published", "") for r in rows), default="")
+    gap = bool(rows) and len(rows) >= 15 and newest_known and oldest_feed > newest_known
+    if gap:
+        print("::warning::الـfeed اتغيّر بالكامل من آخر مرة — يمكن يكون فيه فيديو فات. راجع القناة يدويًا.")
+
+    out = list(merged.values())
     out.sort(key=lambda c: c.get("published", ""), reverse=True)
-    json.dump({"clips": out[:60]}, io.open(AUTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"feed={len(rows)} new={len(new_rows)} total_auto={len(out)}")
+    json.dump({"clips": out, "seen": sorted(set(prev_ids) | {c["id"] for c in out})},
+              io.open(AUTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"feed={len(rows)} new={len(new_rows)} total_auto={len(out)} gap={gap}")
 
 
 if __name__ == "__main__":

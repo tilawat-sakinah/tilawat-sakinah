@@ -268,6 +268,9 @@ open(f"{OUT}/index.html", "w", encoding="utf-8").write(page("تلاوات الس
 
 # المكتبة
 extras = [c for c in CLIPS if c["kind"] == "other"]
+orphans = [c for c in CLIPS if c["kind"] == "auto" and not c["s"]]
+orphans_html = (f'<section class="qn-group"><p class="qn-label">{ar_num(len(orphans))} مقاطع</p><h2>جديد على القناة</h2>'
+                f'<div class="qn-grid2">{"".join(clip_card(c, "") for c in orphans)}</div></section>' if orphans else "")
 extras_html = (f'<section class="qn-group"><p class="qn-label">{ar_num(len(extras))} مقاطع</p><h2>أذكار ودعاء</h2>'
                f'<div class="qn-grid2">{"".join(clip_card(c, "") for c in extras)}</div></section>' if extras else "")
 lib_body = f"""
@@ -276,7 +279,7 @@ lib_body = f"""
 <input id="qn-q" class="qn-search-input" type="search" placeholder="مثال: الكهف" autocomplete="off" aria-controls="qn-rows"></div>
 <p id="qn-empty" class="qn-rowmeta" hidden>مفيش سورة بالاسم ده في المكتبة. جرّب اسم تاني، أو رقم السورة.</p>
 <div class="qn-list" id="qn-rows">{"".join(row(s, "") for s in SURAHS)}</div></section>
-{extras_html}
+{extras_html}{orphans_html}
 """
 SEARCH_JS = """<script>
 (function(){

@@ -2,7 +2,7 @@ name: تحديث الموقع من القنوات
 
 on:
   schedule:
-    - cron: '0 5 * * *'      # كل يوم ٧ الصبح بتوقيت القاهرة
+    - cron: '0 */3 * * *'      # كل ٣ ساعات
   workflow_dispatch: {}
 
 permissions:
