@@ -17,7 +17,7 @@ a{color:inherit}
   body{background:var(--sand)}
   .wrap{margin:28px auto;padding:36px;border-radius:18px;box-shadow:0 1px 2px rgba(77,53,51,.06)}
 }
-h1,h2,h3{font-family:Georgia,"Times New Roman","Noto Naskh Arabic",serif;font-weight:400;margin:0;letter-spacing:-.2px}
+h1,h2,h3{font-family:"Amiri Quran",Georgia,"Times New Roman","Noto Naskh Arabic",serif;font-weight:400;margin:0;letter-spacing:-.2px}
 h1{font-size:30px;line-height:1.25}
 h2{font-size:21px;line-height:1.4}
 .qn-fact{margin:8px 0 0;color:var(--teal);font-size:14px}
@@ -264,3 +264,7 @@ body { background: var(--ds-page); }
 .qn-search-input:focus { outline: none; border-color: var(--ds-ink-2); }
 .qn-search-input::placeholder { color: var(--ds-ink-4); }
 .qn-back { margin: 10px 0 6px; }
+
+/* أسماء السور فيها علامات رسم عثماني، فلازم خط يغطيها */
+.qn-chip-name,.qn-rowname,.qn-chip-meta,.qn-rowmeta,.qn-title{font-family:"Amiri Quran",system-ui,"Noto Naskh Arabic",serif}
+.qn-title,.qn-chip-meta,.qn-rowmeta{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
