@@ -1,4 +1,4 @@
-const CACHE = 'sakinah-v1';
+const CACHE = 'sakinah-ca79a33a';
 const SHELL = ['./', './index.html', './library.html', './about.html', './assets/style.css'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
