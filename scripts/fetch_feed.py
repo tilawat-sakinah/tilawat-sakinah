@@ -196,7 +196,8 @@ def main(dry_run=False):
 
     out = list(merged.values())
     out.sort(key=lambda c: c.get("published", ""), reverse=True)
-    json.dump({"clips": out, "seen": sorted(set(prev_ids) | {c["id"] for c in out})},
+    seen_all = set(prev_ids) | {c["id"] for c in out} | {r["id"] for r in rows}
+    json.dump({"clips": out, "seen": sorted(seen_all)},
               io.open(AUTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"feed={len(rows)} new={len(new_rows)} total_auto={len(out)} gap={gap}")
 
