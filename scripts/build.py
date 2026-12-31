@@ -95,11 +95,15 @@ _auto = os.path.join(OUT, "data", "auto-clips.json")
 if os.path.exists(_auto):
     import json as _json
     _known = {c["id"] for c in CLIPS}
+    _new = []
     for _c in _json.load(open(_auto, encoding="utf-8")).get("clips", []):
         if _c.get("id") and _c["id"] not in _known:
-            CLIPS.append({"id": _c["id"], "s": int(_c.get("s") or 0), "label": _c.get("label") or "تلاوة جديدة",
-                          "seconds": int(_c.get("seconds") or 0), "kind": _c.get("kind") or "clip"})
-            counts[CLIPS[-1]["s"]] = counts.get(CLIPS[-1]["s"], 0) + 1
+            _new.append({"id": _c["id"], "s": int(_c.get("s") or 0), "label": _c.get("label") or "تلاوة جديدة",
+                         "seconds": int(_c.get("seconds") or 0), "kind": _c.get("kind") or "clip"})
+    _new.sort(key=lambda c: c.get("published", ""), reverse=True)
+    for _c in reversed(_new):           # الأحدث يتصدر القائمة
+        CLIPS.insert(0, _c)
+        counts[_c["s"]] = counts.get(_c["s"], 0) + 1
 clip_count = len([c for c in CLIPS if c["kind"] != "other"])
 
 # ---------- CSS ----------
@@ -214,7 +218,7 @@ PLAY_SVG = ('<svg class="qn-play" viewBox="0 0 48 48" width="46" height="46" ari
 def clip_card(clip, p, wide=False):
     s = by_n.get(clip["s"]) if clip["s"] else None
     thumb = f"{p}assets/photos/{WIDE if wide else clip['id']}.jpg"
-    meta = f"سورة {s['disp']}" if s else "أذكار ودعاء"
+    meta = f"سورة {s['disp']}" if s else ("أذكار ودعاء" if clip["kind"] == "other" else "تلاوة جديدة")
     cls = "qn-card qn-card-wide" if wide else "qn-card"
     poster = "qn-poster qn-poster-wide" if wide else "qn-poster"
     dur = f'<span class="qn-dur">{duration(clip["seconds"])}</span>' if clip.get("seconds") else ""
