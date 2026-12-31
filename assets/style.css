@@ -268,3 +268,9 @@ body { background: var(--ds-page); }
 /* أسماء السور فيها علامات رسم عثماني، فلازم خط يغطيها */
 .qn-chip-name,.qn-rowname,.qn-chip-meta,.qn-rowmeta,.qn-title{font-family:"Amiri Quran",system-ui,"Noto Naskh Arabic",serif}
 .qn-title,.qn-chip-meta,.qn-rowmeta{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+/* البلاير: صورة + زر، والإطار بيتحط عند الضغط بس */
+button.qn-play{position:absolute;inset:0;display:grid;place-items:center;padding:0;border:0;
+  background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.qn-play svg{display:block}
+.qn-poster iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#12161d}
+a.qn-ext{text-decoration:none}
